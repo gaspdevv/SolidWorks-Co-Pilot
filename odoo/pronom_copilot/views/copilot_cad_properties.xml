@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="copilot_cad_properties_view" model="ir.ui.view">
+    <field name="name">product.template.copilot.cad.properties</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view" />
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page string="SolidWorks özellikleri" name="copilot_cad_properties">
+          <group>
+            <group>
+              <field name="x_pronom_cad_revision" />
+              <field name="x_pronom_cad_material" />
+              <field name="x_pronom_cad_manufacturer" />
+              <field name="x_pronom_cad_catalog_code" />
+              <field name="x_pronom_cad_unit" />
+              <field name="x_pronom_cad_document_number" />
+            </group>
+            <group>
+              <field name="x_pronom_cad_project" />
+              <field name="x_pronom_cad_project_code" />
+              <field name="x_pronom_cad_designer" />
+              <field name="x_pronom_cad_checked_by" />
+              <field name="x_pronom_cad_approved_by" />
+            </group>
+          </group>
+          <field name="x_pronom_cad_property_table" readonly="1" nolabel="1" />
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

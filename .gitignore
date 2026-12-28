@@ -1,0 +1,11 @@
+build/
+bin/
+obj/
+__pycache__/
+*.dll
+*.exe
+*.zip
+*.DRWDOT
+*.log
+ayar.json
+.env

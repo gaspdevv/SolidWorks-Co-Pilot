@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="copilot_technical_files" model="ir.ui.view">
+    <field name="name">product.template.copilot.technical.files</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page name="pronom_technical_files" string="Teknik dosyalar">
+          <p class="text-muted">Teknik dosyalar Co-Pilot veya Odoo üzerinden yüklenebilir.</p>
+          <group name="pronom_technical_upload" groups="base.group_system,mrp.group_mrp_manager" class="pronom-technical-upload">
+            <field name="x_pronom_technical_pdf_filename" invisible="1"/>
+            <label for="x_pronom_technical_pdf_upload" string="Teknik resim (PDF)"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_pdf" string="Teknik resim (PDF)" filename="x_pronom_technical_pdf_filename" options="{'accepted_file_extensions': '.pdf'}" id="x_pronom_technical_pdf_upload" nolabel="1"/>
+              </div>
+              <field name="x_pronom_copilot_pdf_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_pdf_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_step_filename" invisible="1"/>
+            <label for="x_pronom_technical_step_upload" string="STEP modeli"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_step" string="STEP modeli" filename="x_pronom_technical_step_filename" options="{'accepted_file_extensions': '.step,.stp'}" id="x_pronom_technical_step_upload" nolabel="1"/>
+              </div>
+              <field name="x_pronom_copilot_step_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_step_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_dxf_filename" invisible="1"/>
+            <label for="x_pronom_technical_dxf_upload" string="Teknik çizim (DXF)"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_dxf" string="Teknik çizim (DXF)" filename="x_pronom_technical_dxf_filename" options="{'accepted_file_extensions': '.dxf'}" id="x_pronom_technical_dxf_upload" nolabel="1"/>
+              </div>
+              <field name="x_pronom_copilot_dxf_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_dxf_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_parasolid_filename" invisible="1"/>
+            <label for="x_pronom_technical_parasolid_upload" string="Parasolid (.x_t / .x_b)"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_parasolid" string="Parasolid (.x_t / .x_b)" filename="x_pronom_technical_parasolid_filename" options="{'accepted_file_extensions': '.x_t,.x_b'}" id="x_pronom_technical_parasolid_upload" nolabel="1"/>
+              </div>
+              <field name="x_pronom_copilot_parasolid_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_parasolid_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_native_filename" invisible="1"/>
+            <label for="x_pronom_technical_native_upload" string="SolidWorks dosyası"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_native" string="SolidWorks dosyası" filename="x_pronom_technical_native_filename" options="{'accepted_file_extensions': '.sldprt,.zip,.sldasm'}" id="x_pronom_technical_native_upload" nolabel="1"/>
+              </div>
+              <field name="x_pronom_copilot_native_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_native_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_edrawings_filename" invisible="1"/>
+            <label for="x_pronom_technical_edrawings_upload" string="eDrawings dosyası"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_edrawings" string="eDrawings dosyası" filename="x_pronom_technical_edrawings_filename" options="{'accepted_file_extensions': '.eprt,.easm'}" id="x_pronom_technical_edrawings_upload" nolabel="1"/>
+              </div>
+              <field name="x_pronom_copilot_edrawings_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_edrawings_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_stl_filename" invisible="1"/>
+            <label for="x_pronom_technical_stl_upload" string="STL modeli"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_stl" id="x_pronom_technical_stl_upload" filename="x_pronom_technical_stl_filename" nolabel="1" options="{'accepted_file_extensions': '.stl'}"/>
+              </div>
+              <field name="x_pronom_copilot_stl_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_stl_variants" class="mb-0"/>
+            </div>
+          </group>
+          <group name="pronom_technical_readonly" groups="!base.group_system,!mrp.group_mrp_manager">
+            <field name="x_pronom_technical_pdf_filename" invisible="1"/>
+            <label for="x_pronom_technical_pdf_readonly" string="Teknik resim (PDF)"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_pdf" string="Teknik resim (PDF)" filename="x_pronom_technical_pdf_filename" readonly="1" invisible="not x_pronom_technical_pdf" id="x_pronom_technical_pdf_readonly" nolabel="1"/>
+              </div>
+              <div class="text-muted" invisible="x_pronom_technical_pdf or x_pronom_copilot_pdf_variants">Henüz yüklenmedi</div>
+              <field name="x_pronom_copilot_pdf_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_pdf_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_step_filename" invisible="1"/>
+            <label for="x_pronom_technical_step_readonly" string="STEP modeli"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_step" string="STEP modeli" filename="x_pronom_technical_step_filename" readonly="1" invisible="not x_pronom_technical_step" id="x_pronom_technical_step_readonly" nolabel="1"/>
+              </div>
+              <div class="text-muted" invisible="x_pronom_technical_step or x_pronom_copilot_step_variants">Henüz yüklenmedi</div>
+              <field name="x_pronom_copilot_step_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_step_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_dxf_filename" invisible="1"/>
+            <label for="x_pronom_technical_dxf_readonly" string="Teknik çizim (DXF)"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_dxf" string="Teknik çizim (DXF)" filename="x_pronom_technical_dxf_filename" readonly="1" invisible="not x_pronom_technical_dxf" id="x_pronom_technical_dxf_readonly" nolabel="1"/>
+              </div>
+              <div class="text-muted" invisible="x_pronom_technical_dxf or x_pronom_copilot_dxf_variants">Henüz yüklenmedi</div>
+              <field name="x_pronom_copilot_dxf_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_dxf_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_parasolid_filename" invisible="1"/>
+            <label for="x_pronom_technical_parasolid_readonly" string="Parasolid (.x_t / .x_b)"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_parasolid" string="Parasolid (.x_t / .x_b)" filename="x_pronom_technical_parasolid_filename" readonly="1" invisible="not x_pronom_technical_parasolid" id="x_pronom_technical_parasolid_readonly" nolabel="1"/>
+              </div>
+              <div class="text-muted" invisible="x_pronom_technical_parasolid or x_pronom_copilot_parasolid_variants">Henüz yüklenmedi</div>
+              <field name="x_pronom_copilot_parasolid_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_parasolid_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_native_filename" invisible="1"/>
+            <label for="x_pronom_technical_native_readonly" string="SolidWorks dosyası"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_native" string="SolidWorks dosyası" filename="x_pronom_technical_native_filename" readonly="1" invisible="not x_pronom_technical_native" id="x_pronom_technical_native_readonly" nolabel="1"/>
+              </div>
+              <div class="text-muted" invisible="x_pronom_technical_native or x_pronom_copilot_native_variants">Henüz yüklenmedi</div>
+              <field name="x_pronom_copilot_native_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_native_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_edrawings_filename" invisible="1"/>
+            <label for="x_pronom_technical_edrawings_readonly" string="eDrawings dosyası"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_edrawings" string="eDrawings dosyası" filename="x_pronom_technical_edrawings_filename" readonly="1" invisible="not x_pronom_technical_edrawings" id="x_pronom_technical_edrawings_readonly" nolabel="1"/>
+              </div>
+              <div class="text-muted" invisible="x_pronom_technical_edrawings or x_pronom_copilot_edrawings_variants">Henüz yüklenmedi</div>
+              <field name="x_pronom_copilot_edrawings_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_edrawings_variants" class="mb-0"/>
+            </div>
+            <field name="x_pronom_technical_stl_filename" invisible="1"/>
+            <label for="x_pronom_technical_stl_readonly" string="STL modeli"/>
+            <div class="d-flex flex-wrap gap-2 align-items-start">
+              <div style="flex:0 1 18rem;min-width:0;">
+                <field name="x_pronom_technical_stl" id="x_pronom_technical_stl_readonly" filename="x_pronom_technical_stl_filename" nolabel="1" readonly="1"/>
+              </div>
+              <span class="text-muted" invisible="x_pronom_technical_stl or x_pronom_copilot_stl_variants">Henüz yüklenmedi</span>
+              <field name="x_pronom_copilot_stl_variants" widget="html" readonly="1" nolabel="1" invisible="not x_pronom_copilot_stl_variants" class="mb-0"/>
+            </div>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>
